@@ -1,5 +1,9 @@
 # AI Assistant Platform
 
+> **Live demo:** [ai-assistant-platform-srxf.onrender.com](https://ai-assistant-platform-srxf.onrender.com) · **Repository:** [OlehDatsyk/ai-assistant-platform](https://github.com/OlehDatsyk/ai-assistant-platform)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A full-stack, multi-model AI assistant platform - chat across OpenAI, Anthropic Claude,
 and Google Gemini; retrieval-augmented generation over your own documents; long/short-term
 memory; tool & function calling; a real Model Context Protocol (MCP) server and client;
