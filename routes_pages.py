@@ -30,7 +30,7 @@ PAGES = {
 def _register(path: str, template: str) -> None:
     @router.get(path, include_in_schema=False)
     async def _page(request: Request, template=template):  # noqa: ANN001
-        return templates.TemplateResponse(template, {"request": request, "active_path": path})
+        return templates.TemplateResponse(request, template, {"active_path": path})
 
     _page.__name__ = f"page_{template}"
 
