@@ -34,7 +34,7 @@ async def demo() -> None:
             print("calculator(4+6)*2 ->", calc.content[0].text)
 
             resources = await session.list_resources()
-            print("Available resources:", [r.uri for r in resources.resources])
+            print("Available resources:", [str(r.uri) for r in resources.resources])
 
             about = await session.read_resource("platform://about")
             print("Resource platform://about ->", about.contents[0].text)
