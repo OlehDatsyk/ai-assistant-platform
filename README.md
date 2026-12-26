@@ -242,6 +242,7 @@ pytest
 The suite uses an in-memory SQLite database and httpx's ASGI transport, so it needs no
 running server and no API keys. It covers auth, conversation/memory/prompt CRUD, RAG
 chunking/embedding math, and the tool-calling safety guardrails.
+GitHub Actions runs it on every push to `main` and every pull request.
 
 ## 14. Deployment
 
