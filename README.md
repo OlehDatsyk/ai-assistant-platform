@@ -139,7 +139,8 @@ cp .env.example .env
 ```
 Edit `.env` and fill in at least one AI provider key (see below). `APP_SECRET_KEY` and
 `JWT_SECRET_KEY` should be replaced with long random strings for anything beyond local
-testing.
+testing. If `JWT_SECRET_KEY` is left empty, the app generates a random one on first start
+and keeps it in `data/.jwt_secret`; set it explicitly when running on more than one host.
 
 ### 5.7 Running FastAPI
 ```bash

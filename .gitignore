@@ -12,6 +12,7 @@ data/*.db
 data/*.sqlite3
 data/vector_store/
 data/uploads/
+data/.jwt_secret
 *.db-journal
 
 # Logs

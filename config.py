@@ -35,7 +35,8 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite+aiosqlite:///{DATA_DIR / 'app.db'}"
 
     # Auth
-    jwt_secret_key: str = "insecure-jwt-key"
+    # Empty means "generate one": see auth.jwt_secret().
+    jwt_secret_key: str = ""
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 1440
 
