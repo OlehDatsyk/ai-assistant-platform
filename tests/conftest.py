@@ -12,6 +12,7 @@ import pytest_asyncio
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+os.environ.setdefault("JWT_SECRET_KEY", "test-only-jwt-secret-0123456789abcdefghijklmnop")
 
 from httpx import ASGITransport, AsyncClient  # noqa: E402
 
