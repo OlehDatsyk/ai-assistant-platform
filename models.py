@@ -6,12 +6,20 @@ memory, documents/RAG chunks, prompts, and integration tokens.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+
+
+def _utcnow() -> datetime:
+    """Current UTC time as a naive datetime, matching the existing DateTime columns.
+
+    Replaces datetime.utcnow(), which Python 3.12 deprecates.
+    """
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def _uuid() -> str:
@@ -26,7 +34,7 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255))
     full_name: Mapped[str] = mapped_column(String(255), default="")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
 
     preferences: Mapped["UserPreference"] = relationship(
         back_populates="user", uselist=False, cascade="all, delete-orphan"
@@ -58,9 +66,9 @@ class Conversation(Base):
     model_provider: Mapped[str] = mapped_column(String(50), default="openai")
     system_prompt: Mapped[str] = mapped_column(Text, default="You are a helpful AI assistant.")
     is_pinned: Mapped[bool] = mapped_column(Boolean, default=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+        DateTime, default=_utcnow, onupdate=_utcnow
     )
 
     user: Mapped["User"] = relationship(back_populates="conversations")
@@ -79,7 +87,7 @@ class Message(Base):
     tool_calls: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     citations: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     tokens_used: Mapped[int] = mapped_column(Integer, default=0)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
 
     conversation: Mapped["Conversation"] = relationship(back_populates="messages")
 
@@ -94,7 +102,7 @@ class MemoryItem(Base):
     content: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(String(50), default="general")
     importance: Mapped[int] = mapped_column(Integer, default=1)  # 1-5
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
 
 
 class PromptTemplate(Base):
@@ -106,7 +114,7 @@ class PromptTemplate(Base):
     content: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(String(50), default="general")
     is_favorite: Mapped[bool] = mapped_column(Boolean, default=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
 
 
 class Document(Base):
@@ -118,7 +126,7 @@ class Document(Base):
     file_type: Mapped[str] = mapped_column(String(20))
     size_bytes: Mapped[int] = mapped_column(Integer, default=0)
     status: Mapped[str] = mapped_column(String(20), default="processing")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
 
     chunks: Mapped[list["DocumentChunk"]] = relationship(
         back_populates="document", cascade="all, delete-orphan"
@@ -148,4 +156,4 @@ class IntegrationToken(Base):
     access_token: Mapped[str] = mapped_column(Text, default="")
     refresh_token: Mapped[str] = mapped_column(Text, default="")
     extra: Mapped[dict] = mapped_column(JSON, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
