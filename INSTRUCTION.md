@@ -295,7 +295,7 @@ pip install -r requirements.txt
 ```
 
 This will take one to a few minutes the first time - it's downloading FastAPI, the
-OpenAI/Anthropic/Gemini SDKs, LangChain, and everything else the app needs.
+OpenAI/Anthropic/Gemini SDKs, and everything else the app needs.
 
 ```
 [ SCREENSHOT PLACEHOLDER: Terminal showing pip installing packages, ending with
