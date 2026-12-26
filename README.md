@@ -91,7 +91,7 @@ ai-assistant-platform/
 ## 4. Technology stack
 
 - **Backend:** Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), SQLite
-- **AI SDKs:** `openai`, `anthropic`, `google-generativeai`, `langchain`
+- **AI SDKs:** `openai`, `anthropic`, `google-generativeai`
 - **Auth:** JWT (PyJWT) + bcrypt password hashing
 - **Frontend:** HTML5, CSS3 (custom design system, no framework), vanilla JS
 - **Integrations:** Google API Python Client (Gmail/Calendar), `python-telegram-bot`, MCP SDK
